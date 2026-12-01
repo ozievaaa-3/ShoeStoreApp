@@ -1,6 +1,6 @@
 [database]
-host = localhost
-database = shoestore_db
-user = postgres
-password = change_me
-port = 5432
+host = 127.0.0.1
+database = shoe_store
+user = shoe_user
+password = ВАШ_ЛОКАЛЬНЫЙ_ПАРОЛЬ
+port = 5433

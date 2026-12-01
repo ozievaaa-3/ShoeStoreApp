@@ -22,3 +22,6 @@ config.ini
 
 # Логи
 *.log
+
+ShoeStore-release/
+*.zip

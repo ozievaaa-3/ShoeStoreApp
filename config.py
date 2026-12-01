@@ -1,8 +1,15 @@
 import configparser
 import os
+import sys
 
 config = configparser.ConfigParser()
-config_path = os.path.join(os.path.dirname(__file__), "config.ini")
+
+if getattr(sys, "frozen", False):
+    base_dir = os.path.dirname(sys.executable)
+else:
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+
+config_path = os.path.join(base_dir, "config.ini")
 
 if not os.path.exists(config_path):
     raise FileNotFoundError(
@@ -16,5 +23,5 @@ DB_CONFIG = {
     "database": config["database"]["database"],
     "user": config["database"]["user"],
     "password": config["database"]["password"],
-    "port": config["database"].getint("port")
+    "port": config["database"].getint("port"),
 }
