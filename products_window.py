@@ -2,6 +2,7 @@
 import tkinter as tk
 from tkinter import ttk
 from PIL import Image, ImageTk
+from paths import get_resource_path
 import os
 
 DISCOUNT_THRESHOLD = 20
@@ -51,7 +52,7 @@ class ProductsWindow:
         left_frame.pack(side='left', padx=10)
         
         try:
-            logo_path = "resources/Icon.png"
+            logo_path = get_resource_path("resources/icon.png")
             if os.path.exists(logo_path):
                 logo_img = Image.open(logo_path)
                 logo_img = logo_img.resize((40, 40), Image.Resampling.LANCZOS)
@@ -327,10 +328,13 @@ class ProductsWindow:
         
         try:
             img_path = None
-            if product.photo and os.path.exists(f"resources/{product.photo}"):
-                img_path = f"resources/{product.photo}"
-            elif os.path.exists("resources/picture.png"):
-                img_path = "resources/picture.png"
+            # Используем функцию для правильного поиска картинки внутри EXE
+            photo_check_path = get_resource_path(f"resources/{product.photo}") if product.photo else ""
+            
+            if product.photo and os.path.exists(photo_check_path):
+                img_path = photo_check_path
+            elif os.path.exists(get_resource_path("resources/picture.png")):
+                img_path = get_resource_path("resources/picture.png")
             
             if img_path:
                 img = Image.open(img_path)
